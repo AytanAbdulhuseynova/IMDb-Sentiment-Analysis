@@ -3,6 +3,12 @@
 
 ### Sentiment Classification of Movie Reviews Using Deep Learning
 
+## Live Demo
+
+Try the interactive web application:
+
+[IMDb Sentiment Analysis – Live App](https://imdb-sentiment-analysis-gxf4z35e4dtrym2agmuh5m.streamlit.app/)
+
 ## Project Overview
 
 This project focuses on building deep learning models to classify IMDb movie reviews as Positive or Negative.

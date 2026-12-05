@@ -48,6 +48,14 @@ The performance of GRU, LSTM, and BERT models is evaluated and compared using ac
 
 The comparison helps identify the most effective model for IMDb sentiment classification.
 
+
+## Pre-trained BERT Model
+
+The fine-tuned BERT model is available on Hugging Face.
+
+[Download BERT Model](https://huggingface.co/AytanAbdulhuseynova/IMDb-Sentiment-Analysis)
+
+
 ## Project Structure
 
 ```text
@@ -62,7 +70,6 @@ IMDb-Sentiment-Analysis/
 │   └── requirements.txt
 │
 ├── bert_sentiment_model/
-│   ├── bert_sentiment_complete.pth
 │   ├── special_tokens_map.json
 │   ├── tokenizer_config.json
 │   └── vocab.txt

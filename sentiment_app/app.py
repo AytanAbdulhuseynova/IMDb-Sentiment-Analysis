@@ -12,12 +12,6 @@ import base64
 import subprocess
 import sys
 
-# --- 0. AUTO-INSTALL MISSING PACKAGES ---
-try:
-    import openpyxl
-except ImportError:
-    subprocess.check_call([sys.executable, "-m", "pip", "install", "openpyxl"])
-
 # --- 1. MODEL ARCHITECTURE ---
 class BERTSentimentClassifier(nn.Module):
     def __init__(self, n_classes=2, dropout=0.3):

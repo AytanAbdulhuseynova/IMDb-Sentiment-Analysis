@@ -3,6 +3,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from transformers import BertTokenizer, BertModel
+from huggingface_hub import hf_hub_download
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -40,19 +41,26 @@ def get_base64(bin_file):
         return base64.b64encode(data).decode()
     except: return None
 
-# --- 3. LOAD MODEL (CPU Optimized) ---
+# --- 3. LOAD MODEL FROM HUGGING FACE ---
 @st.cache_resource
 def load_essentials():
-    device = torch.device('cpu') 
-    model_path = "bert_sentiment_complete.pth"
+    device = torch.device("cpu")
+
     tokenizer = BertTokenizer.from_pretrained("bert-base-uncased")
     model = BERTSentimentClassifier(n_classes=2)
-    try:
-        checkpoint = torch.load(model_path, map_location='cpu')
-        state_dict = checkpoint["model_state_dict"] if isinstance(checkpoint, dict) and "model_state_dict" in checkpoint else checkpoint
-        model.load_state_dict(state_dict)
-    except: pass
-    model.to(device); model.eval()
+
+    model_path = hf_hub_download(
+        repo_id="AytanAbdulhuseynova/IMDb-Sentiment-Analysis",
+        filename="bert_sentiment_complete.pth"
+    )
+
+    checkpoint = torch.load(model_path, map_location=device)
+    state_dict = checkpoint["model_state_dict"] if isinstance(checkpoint, dict) and "model_state_dict" in checkpoint else checkpoint
+
+    model.load_state_dict(state_dict)
+    model.to(device)
+    model.eval()
+
     return tokenizer, model, device
 
 # --- 4. APP SETUP ---

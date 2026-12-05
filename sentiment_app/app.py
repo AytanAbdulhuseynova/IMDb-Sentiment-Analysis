@@ -81,7 +81,7 @@ page = st.sidebar.radio("NAVIGATION", ["Home", "Analysis Window", "Batch Analysi
 # --- PAGE 1: HOME (Optimized for visibility) ---
 if page == "Home":
     st.markdown("<style>.block-container { padding-top: 8rem !important; }</style>", unsafe_allow_html=True)
-    bin_str = get_base64('cinema_photo.jpg')
+    bin_str = get_base64('sentiment_app/cinema_photo.jpg')
     if bin_str:
         st.markdown(f"<style>.stApp {{ background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('data:image/png;base64,{bin_str}'); background-size: cover; background-attachment: fixed; }}</style>", unsafe_allow_html=True)
     st.markdown("<h1 class='main-title'>🎬 Movie Review Sentiment AI</h1>", unsafe_allow_html=True)

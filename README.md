@@ -9,6 +9,21 @@ Try the interactive web application:
 
 [IMDb Sentiment Analysis – Live App](https://imdb-sentiment-analysis-gxf4z35e4dtrym2agmuh5m.streamlit.app/)
 
+## Application Screenshots
+
+### Home Page
+![Home Page](images/home.png)
+
+### Sentiment Analysis
+![Analysis Window](images/analysis.png)
+
+### Batch Analysis
+![Batch Analysis](images/batch_analysis.png)
+
+### Model Comparison
+![Model Comparison](images/model_comparison.png)
+
+
 ## Project Overview
 
 This project focuses on building deep learning models to classify IMDb movie reviews as Positive or Negative.
